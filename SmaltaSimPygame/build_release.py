@@ -122,6 +122,9 @@ def package_zip(version="v2.3.0"):
     shutil.copy2(BASE_DIR / "README.md", out_folder / "README.md")
     shutil.copy2(BASE_DIR / "VERIFICATION.md", out_folder / "VERIFICATION.md")
     shutil.copy2(BASE_DIR / "UI_INTEGRITY.md", out_folder / "UI_INTEGRITY.md")
+    shutil.copy2(BASE_DIR / "RELEASE_NOTES.md", out_folder / "RELEASE_NOTES.md")
+    shutil.copy2(BASE_DIR / "KNOWN_VISUAL_ISSUES.md", out_folder / "KNOWN_VISUAL_ISSUES.md")
+
     teacher_exe = DIST_DIR / "TeacherServer.exe"
     if teacher_exe.exists():
         shutil.copy2(teacher_exe, out_folder / "TeacherServer.exe")
