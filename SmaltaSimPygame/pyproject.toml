@@ -1,11 +1,12 @@
 [project]
 name = "smaltasimpygame"
-version = "0.1.0"
+version = "2.3.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "pygame-ce>=2.5.8",
+    "pillow>=10.0.0",
 ]
 
 [dependency-groups]

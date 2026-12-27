@@ -1,0 +1,34 @@
+[
+  {
+    "source": "ВСП03\\Сорбция\\Симулятор Сорбция\\Сорбция\\Images\\Kpa\\Elements\\trigger2_off.png",
+    "sha256": "fd7d170e718d8fc96007ca848b0b388f31341f5d3872b020f78ae20f4c26a1ba"
+  },
+  {
+    "source": "ВСП03\\Сорбция\\Симулятор Сорбция\\Сорбция\\Images\\Kpa\\Elements\\trigger2_on.png",
+    "sha256": "a7d4ec39f4d837fd4294b097537ecb6833c6ed9d8a9f70076444e09a712afa80"
+  },
+  {
+    "source": "NewFramesSmalta\\Рычаг2.6.png",
+    "pivot": [
+      18,
+      53
+    ],
+    "registered_pivot": [
+      30,
+      60
+    ],
+    "sha256": "e983fbf1447b4136ded37ae67eca06681b0105fff6fe775eb8e260840e2a599c"
+  },
+  {
+    "source": "NewFramesSmalta\\Рычаг2.7.png",
+    "pivot": [
+      15,
+      15
+    ],
+    "registered_pivot": [
+      30,
+      60
+    ],
+    "sha256": "0d28963297fb1afcb4708ef7eb7e05d6ce1449875d3d8a5048ba8acdd2e40eac"
+  }
+]

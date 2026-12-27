@@ -13,7 +13,9 @@ class Lightbox(ElementBase):
         page_key: Any,
         text: str = "",
         bg_color: Tuple[int, int, int] = (60, 200, 70),
-        value: int = 0
+        value: int = 0,
+        width: int = 70,
+        height: int = 26
     ):
         super().__init__(
             name=name,
@@ -21,8 +23,8 @@ class Lightbox(ElementBase):
             pos_left=pos_left,
             page_key=page_key,
             value=value,
-            width=75,
-            height=25
+            width=width,
+            height=height
         )
         self.text = text
         self.bg_color = bg_color
@@ -40,7 +42,22 @@ class Lightbox(ElementBase):
             self.device.hint_service.on_idle_completed(self.name, self.value)
 
     def draw(self, surface: pygame.Surface):
-        # Create a surface with per-pixel alpha
+        # Preserve the source lettering: glowing overlays must not print a
+        # second, misaligned copy over the text baked into the panel.
+        if hasattr(self, "panel_artwork"):
+            if self.value != 1:
+                return
+            artwork = self.panel_artwork.copy()
+            tint = pygame.Surface(artwork.get_size())
+            tint.fill(self.bg_color)
+            artwork.blit(tint, (0, 0), special_flags=pygame.BLEND_RGB_MULT)
+            glow = pygame.Surface(artwork.get_size(), pygame.SRCALPHA)
+            glow.fill((*self.bg_color, 45))
+            artwork.blit(glow, (0, 0))
+            surface.blit(artwork, self.rect)
+            return
+
+        # Draw a semi-transparent glowing box
         box_surf = pygame.Surface((self.width, self.height), pygame.SRCALPHA)
         
         # 0.3 opacity vs 1.0 opacity

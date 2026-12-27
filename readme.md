@@ -3,7 +3,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://www.python.org/)
 [![Pygame-CE](https://img.shields.io/badge/Engine-Pygame--CE%202.5+-green.svg)](https://pyga.me/)
 [![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-lightgrey.svg)]()
-[![Release](https://img.shields.io/badge/Release-v2.0.0%20(PyGame)-orange.svg)](https://github.com/Igame77/SmaltaSim/releases)
+[![Release](https://img.shields.io/badge/Release-v2.3.0%20prerelease-orange.svg)](https://github.com/Igame77/SmaltaSim/releases/tag/v2.3.0)
 [![License](https://img.shields.io/badge/License-MIT-brightgreen.svg)]()
 
 > 🚀 **Новая версия на PyGame (флагманская редакция)**: современный автономный тренажёр-симулятор станций радиоэлектронной борьбы и радиолокации (**ЛО01 «Смальта»** и **Импульсная РЛС ОНЦ**), полностью переписанный на **Python / Pygame-CE**. Не требует устаревшего .NET Framework, работает кроссплатформенно и доступен в виде готового автономного `.exe` файла.
@@ -14,9 +14,17 @@
 
 Для запуска симулятора **не требуется устанавливать Python или зависимости** — доступна готовая сборка:
 
-👉 **[Скачать релиз SmaltaSim v2.0.0 (Windows x64)](https://github.com/Igame77/SmaltaSim/releases/latest)**
+👉 **[Скачать предварительный релиз SmaltaSim v2.3.0 (Windows x64)](https://github.com/Igame77/SmaltaSim/releases/tag/v2.3.0)**
 
-*Распакуйте архив `SmaltaSim-v2.0.0-windows-x64.zip` в любую папку и запустите `SmaltaSim.exe`.*
+*Распакуйте архив `SmaltaSim-v2.3.0-windows-x64.zip` в любую папку и запустите `SmaltaSim.exe`.*
+
+### Состояние ветки и известные дефекты
+
+Версия ветки `feature/native-simulators-and-tests` — **v2.3.0 (предварительная)**.
+Состав: [RELEASE_NOTES.md](SmaltaSimPygame/RELEASE_NOTES.md).
+Визуальные проблемы и критерии приёмки:
+[KNOWN_VISUAL_ISSUES.md](SmaltaSimPygame/KNOWN_VISUAL_ISSUES.md).
+Графика ещё не завершена; функциональные тесты не заменяют визуальную приёмку.
 
 ---
 

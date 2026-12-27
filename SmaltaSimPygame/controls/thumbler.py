@@ -46,6 +46,13 @@ class Thumbler(ElementBase):
                 raw_off = raw_off.convert_alpha()
             cls._img_off = pygame.transform.smoothscale(raw_off, (25, 43))
 
+    def set_textures(self, on_path, off_path, size=None):
+        from controls.textures import load_texture
+        size = size or (25, 43)
+        self._img_on = load_texture(on_path, size)
+        self._img_off = load_texture(off_path, size)
+        self._update_rendered_surfaces()
+
     def _update_rendered_surfaces(self):
         if self.startup_rotation != 0:
             self.rendered_on = pygame.transform.rotate(self._img_on, -self.startup_rotation)

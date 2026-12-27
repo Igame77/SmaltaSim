@@ -36,6 +36,10 @@ class RotateStepWheel(ElementBase):
         self.max_value = max_value
         self._load_images()
 
+    def set_texture(self, image_path):
+        from controls.textures import load_texture
+        self._img_base = load_texture(image_path, (self.width, self.height))
+
     @classmethod
     def _load_images(cls):
         if cls._img_base is None:
@@ -69,7 +73,8 @@ class RotateStepWheel(ElementBase):
             self.device.hint_service.on_element_interacted(self.name, self.value)
 
     def draw(self, surface: pygame.Surface):
-        angle = (self.value * self.rotation_step_degrees) + self.startup_rotation
+        angles = getattr(self, 'state_angles', None)
+        angle = angles[self.value % len(angles)] if angles else (self.value * self.rotation_step_degrees) + self.startup_rotation
         # Rotate image around center
         rotated_surf = pygame.transform.rotate(self._img_base, -angle)
         orig_center = (self.pos_left + self.width // 2, self.pos_top + self.height // 2)

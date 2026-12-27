@@ -1,7 +1,7 @@
 import pygame
 from typing import List, Dict, Optional, Any
 from core.element_base import ElementBase
-from core.algorithm_service import Algorithm, HistoryService, HintService
+from core.algorithm_service import Algorithm, HistoryService, HintService, StepTracker
 from config import CANVAS_WIDTH, CANVAS_HEIGHT
 
 class DeviceBase:
@@ -9,6 +9,7 @@ class DeviceBase:
         self.name = name
         self.readable_name = readable_name
         self.pages = pages
+        self.first_page_key = first_page_key
         self.current_page_key = first_page_key
         
         self.elements: List[ElementBase] = []
@@ -17,6 +18,7 @@ class DeviceBase:
         
         self.history_service = HistoryService()
         self.hint_service = HintService()
+        self.step_tracker: Optional[StepTracker] = None
         self.current_algorithm: Optional[Algorithm] = None
 
     def add_element(self, element: ElementBase):
@@ -33,7 +35,7 @@ class DeviceBase:
     def set_background(self, page_key: Any, image_path: str):
         raw = pygame.image.load(str(image_path))
         if pygame.display.get_surface() is not None:
-            raw = raw.convert()
+            raw = raw.convert_alpha()
         
         # Proportional uniform scaling (WPF Stretch="Uniform") to fit CANVAS_WIDTH x CANVAS_HEIGHT
         orig_w, orig_h = raw.get_size()
@@ -81,21 +83,31 @@ class DeviceBase:
         if prv:
             self.current_page_key = prv
 
-    def apply_algorithm(self, algorithm: Algorithm):
-        self.current_algorithm = algorithm
-        self.history_service.reset()
-        self.hint_service.reset()
-
-        # Cancel any running delayed dependencies
+    def reset_all_elements(self, algorithm: Optional[Algorithm] = None):
+        """Возвращает все органы управления (тумблеры, ручки, кнопки) в исходное положение."""
+        self.current_page_key = self.first_page_key
         for el in self.elements:
             el.cancel_dependencies()
-
-        # Set initial values
-        for el in self.elements:
+            el.is_hint_open = False
+            el.is_enabled = True
             el._is_initializing = True
-            val = algorithm.start_state_of_elements.get(el.name, 0)
+            val = el.initial_value
+            if algorithm and el.name in algorithm.start_state_of_elements:
+                val = algorithm.start_state_of_elements[el.name]
             el.set_value(val, trigger_dependencies=False)
             el._is_initializing = False
+
+    def apply_algorithm(self, algorithm: Algorithm):
+        self.current_algorithm = algorithm
+        self.current_page_key = self.first_page_key
+        self.step_tracker = StepTracker(algorithm, self)
+        self.history_service.reset()
+        self.history_service.step_tracker = self.step_tracker
+        self.hint_service.reset()
+        self.hint_service.step_tracker = self.step_tracker
+
+        # Полный сброс всех органов управления в исходное положение
+        self.reset_all_elements(algorithm)
 
     def handle_event(self, event: pygame.event.Event) -> bool:
         # Pass event to active page elements in reverse order (top z-order first)
