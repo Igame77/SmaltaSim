@@ -25,10 +25,11 @@ def build_teacher_exe():
 
     src_exe = DIST_DIR / "TeacherServer.exe"
     target_root_exe = ROOT_DIR / "TeacherServer.exe"
-    if src_exe.exists():
-        shutil.copy2(src_exe, target_root_exe)
-        sz_mb = target_root_exe.stat().st_size / (1024 * 1024)
-        print(f"[OK] TeacherServer.exe собран и скопирован в: {target_root_exe} ({sz_mb:.2f} МБ)")
+    if not src_exe.is_file():
+        raise FileNotFoundError(f"Teacher server was not generated: {src_exe}")
+    shutil.copy2(src_exe, target_root_exe)
+    sz_mb = target_root_exe.stat().st_size / (1024 * 1024)
+    print(f"[OK] TeacherServer.exe собран и скопирован в: {target_root_exe} ({sz_mb:.2f} МБ)")
 
 if __name__ == "__main__":
     build_teacher_exe()

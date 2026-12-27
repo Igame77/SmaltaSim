@@ -346,3 +346,4 @@ class QuizRenderer:
         for idx, line in enumerate(lines[:3]):  # Max 3 lines
             surf = font.render(line, True, color)
             surface.blit(surf, (x, y + idx * line_h))
+

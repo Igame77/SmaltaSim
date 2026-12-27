@@ -1176,5 +1176,8 @@ class SimulatorApp:
         sys.exit(0)
 
 if __name__ == "__main__":
+    if "--self-test" in sys.argv:
+        from smoke_checks import run_self_test
+        raise SystemExit(run_self_test(sys.argv[1:]))
     app = SimulatorApp()
     app.run()

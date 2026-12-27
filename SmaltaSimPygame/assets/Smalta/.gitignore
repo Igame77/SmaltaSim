@@ -1,0 +1,3 @@
+# The legacy repository ignores Controls/ directories; keep the PyGame skins.
+!Controls/
+!Controls/*.png

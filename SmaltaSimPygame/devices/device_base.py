@@ -35,7 +35,7 @@ class DeviceBase:
     def set_background(self, page_key: Any, image_path: str):
         raw = pygame.image.load(str(image_path))
         if pygame.display.get_surface() is not None:
-            raw = raw.convert()
+            raw = raw.convert_alpha()
         
         # Proportional uniform scaling (WPF Stretch="Uniform") to fit CANVAS_WIDTH x CANVAS_HEIGHT
         orig_w, orig_h = raw.get_size()

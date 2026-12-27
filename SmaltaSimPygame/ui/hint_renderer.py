@@ -179,23 +179,10 @@ class HintRenderer:
         )
         surface.blit(glow_surf, (target_el.pos_left - 6, target_el.pos_top - 6))
 
-        # Speech bubble with intelligent word-wrapping
-        wrapped_lines = self._wrap_text(action.hint_text, self.font, max_width=320)
-        rendered_lines = [self.font.render(l, True, (255, 255, 255)) for l in wrapped_lines]
-
-        info_line_surf = None
-        if action.name == ActionName.INFO:
-            info_line_surf = self.info_font.render("(Кликните по органу или нажмите Пробел)", True, (120, 220, 255))
-
-        from ui.plate_renderer import render_speech_bubble_plate, render_nav_banner_plate
-
-        content_w = max(r.get_width() for r in rendered_lines) if rendered_lines else 100
-        if info_line_surf:
-            content_w = max(content_w, info_line_surf.get_width())
-
-        bubble_w = max(180, content_w + 24)
-        line_h = 20
-        bubble_h = len(rendered_lines) * line_h + (20 if info_line_surf else 0) + 18
+        # Use the same font for measuring and painting, including Cyrillic.
+        from ui.plate_renderer import render_speech_bubble_plate, speech_bubble_layout
+        info_text = "(Кликните по органу или нажмите Пробел)" if action.name == ActionName.INFO else ""
+        wrapped_lines, bubble_w, bubble_h = speech_bubble_layout(action.hint_text, info_text)
 
         # Determine best side for popup (Right vs Left vs Below vs Above)
         el_center_x = target_el.pos_left + target_el.width // 2
@@ -232,7 +219,7 @@ class HintRenderer:
         elif side == "right":
             p1 = (bx + bubble_w, arrow_y - 6)
             p2 = (bx + bubble_w + 9, arrow_y)
-            p3 = (bx + bubble_w + 6)
+            p3 = (bx + bubble_w, arrow_y + 6)
             pygame.draw.polygon(surface, (0, 195, 235), [p1, p2, p3])
 
     def _draw_page_navigation_hint(self, surface: pygame.Surface, device: DeviceBase, target_el):

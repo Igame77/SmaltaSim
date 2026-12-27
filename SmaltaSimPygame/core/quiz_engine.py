@@ -526,3 +526,4 @@ class QuizSession:
             time_spent_seconds=time_spent,
             answers_detail=answers_detail
         )
+

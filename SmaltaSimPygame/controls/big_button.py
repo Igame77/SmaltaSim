@@ -35,6 +35,11 @@ class BigButton(ElementBase):
         self._press_release_time = 0
         self._load_images()
 
+    def set_textures(self, on_path, off_path):
+        from controls.textures import load_texture
+        self._img_on = load_texture(on_path, (self.width, self.height))
+        self._img_off = load_texture(off_path, (self.width, self.height))
+
     @classmethod
     def _load_images(cls):
         if cls._img_on is None:

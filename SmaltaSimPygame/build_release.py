@@ -36,6 +36,11 @@ def check_prerequisites():
         subprocess.run([sys.executable, "-m", "pip", "install", "Pillow>=10.0.0"], check=True)
 
 def build_exe():
+    # Prevent packaging an interface that fails the same checks as the EXE.
+    check_report = BASE_DIR / "release-verification" / "prebuild-interface.json"
+    subprocess.run([sys.executable, str(BASE_DIR / "main.py"), "--self-test",
+                    "--headless", "--report", str(check_report)],
+                   cwd=str(BASE_DIR), check=True)
     check_prerequisites()
     print("--- 1. Сборка onedir сборки для ZIP-архива ---")
     cmd_onedir = [
@@ -81,10 +86,11 @@ def build_exe():
     onefile_exe = DIST_DIR / "SmaltaSimStandalone.exe"
     target_root_exe = ROOT_DIR / "SmaltaSim.exe"
     target_dist_exe = DIST_DIR / "SmaltaSim.exe"
-    if onefile_exe.exists():
-        shutil.copy2(onefile_exe, target_root_exe)
-        shutil.copy2(onefile_exe, target_dist_exe)
-        print(f"Автономный EXE скопирован в: {target_root_exe} ({target_root_exe.stat().st_size / (1024*1024):.2f} МБ)")
+    if not onefile_exe.is_file():
+        raise FileNotFoundError(f"Standalone EXE was not generated: {onefile_exe}")
+    shutil.copy2(onefile_exe, target_root_exe)
+    shutil.copy2(onefile_exe, target_dist_exe)
+    print(f"Автономный EXE скопирован в: {target_root_exe} ({target_root_exe.stat().st_size / (1024*1024):.2f} МБ)")
 
     print("--- 3. Сборка автономного TeacherServer.exe для преподавателя ---")
     cmd_teacher = [
@@ -101,9 +107,10 @@ def build_exe():
 
     teacher_exe = DIST_DIR / "TeacherServer.exe"
     target_teacher_exe = ROOT_DIR / "TeacherServer.exe"
-    if teacher_exe.exists():
-        shutil.copy2(teacher_exe, target_teacher_exe)
-        print(f"Сервер преподавателя скопирован в: {target_teacher_exe} ({target_teacher_exe.stat().st_size / (1024*1024):.2f} МБ)")
+    if not teacher_exe.is_file():
+        raise FileNotFoundError(f"Teacher server was not generated: {teacher_exe}")
+    shutil.copy2(teacher_exe, target_teacher_exe)
+    print(f"Сервер преподавателя скопирован в: {target_teacher_exe} ({target_teacher_exe.stat().st_size / (1024*1024):.2f} МБ)")
 
 def package_zip(version="v2.3.0"):
     print("--- 4. Создание релизного ZIP-архива для GitHub ---")
@@ -113,6 +120,8 @@ def package_zip(version="v2.3.0"):
 
     # Copy README, TeacherServer, and assets to distribution folder
     shutil.copy2(BASE_DIR / "README.md", out_folder / "README.md")
+    shutil.copy2(BASE_DIR / "VERIFICATION.md", out_folder / "VERIFICATION.md")
+    shutil.copy2(BASE_DIR / "UI_INTEGRITY.md", out_folder / "UI_INTEGRITY.md")
     teacher_exe = DIST_DIR / "TeacherServer.exe"
     if teacher_exe.exists():
         shutil.copy2(teacher_exe, out_folder / "TeacherServer.exe")

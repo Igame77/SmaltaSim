@@ -107,13 +107,15 @@ class StepTracker:
                 required[act.parent_element_name] = act.expected_value
         return required
 
-    def find_lowest_broken_step(self) -> Optional[int]:
+    def find_lowest_broken_step(self, transitioning_element: Optional[str] = None) -> Optional[int]:
         if self.max_reached_step_idx <= 0:
             return None
 
         required_states = self.get_required_states_up_to(self.max_reached_step_idx)
         for i in range(self.max_reached_step_idx):
             act = self.examine_actions[i]
+            if act.parent_element_name == transitioning_element:
+                continue
             if act.expected_value is not None:
                 req_val = required_states.get(act.parent_element_name)
                 curr_val = self.get_element_value(act.parent_element_name)
@@ -167,7 +169,14 @@ class StepTracker:
             )
 
         was_broken_before = (self.current_step_idx < self.max_reached_step_idx)
-        lowest_broken = self.find_lowest_broken_step()
+        # A later prescribed step may deliberately change a previously set control.
+        # Do not mistake that exact transition for damage to an earlier step.
+        expected = self.get_current_expected_action()
+        transitioning = (element_name if not was_broken_before and expected is not None
+                         and expected.parent_element_name == element_name
+                         and expected.name == action_name
+                         else None)
+        lowest_broken = self.find_lowest_broken_step(transitioning)
 
         # 1. Если нарушен один из ранее завершенных этапов
         if lowest_broken is not None:

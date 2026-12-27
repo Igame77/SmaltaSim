@@ -68,6 +68,19 @@ class Assets:
     SMALTA_LO01R = ASSETS_DIR / "Smalta" / "Backgrounds" / "LO01R.png"
     SMALTA_LO01I_LO01K = ASSETS_DIR / "Smalta" / "Backgrounds" / "LO01I_LO01K.png"
     
+    SMALTA_CONTROLS = ASSETS_DIR / "Smalta" / "Controls"
+    SMALTA_TOGGLE_ON = SMALTA_CONTROLS / "ToggleOn.png"
+    SMALTA_TOGGLE_OFF = SMALTA_CONTROLS / "ToggleOff.png"
+    SMALTA_LEVER_ON = SMALTA_CONTROLS / "LeverOn.png"
+    SMALTA_LEVER_OFF = SMALTA_CONTROLS / "LeverOff.png"
+    SMALTA_PANEL_LEVER_ON = SMALTA_CONTROLS / "PanelLeverOn.png"
+    SMALTA_PANEL_LEVER_OFF = SMALTA_CONTROLS / "PanelLeverOff.png"
+    SMALTA_BRIGHTNESS = SMALTA_CONTROLS / "Brightness.png"
+    SMALTA_CREAM_TOGGLE = SMALTA_CONTROLS / "CreamToggle.png"
+    SMALTA_BUTTON_ON = SMALTA_CONTROLS / "ButtonOn.png"
+    SMALTA_BUTTON_OFF = SMALTA_CONTROLS / "ButtonOff.png"
+    SMALTA_STEP_WHEEL = SMALTA_CONTROLS / "StepWheel.png"
+
     # RLS ONC backgrounds
     RLS_STATION = ASSETS_DIR / "RlsOnc" / "Backgrounds" / "rls_onc_station.jpg"
     RLS_CPS = ASSETS_DIR / "RlsOnc" / "Backgrounds" / "rls_onc_controlpanelsim.jpg"

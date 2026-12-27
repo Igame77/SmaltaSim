@@ -118,6 +118,8 @@ def create_rls_device() -> DeviceBase:
     ]
     device.add_element(Thumbler("c165_thumbler_scanmode_X", 116, 1006, RlsPage.C1_65, value=0, dependency_actions=scan_x_deps))
 
+    from devices.panel_calibration import calibrate_rls
+    calibrate_rls(device)
     return device
 
 

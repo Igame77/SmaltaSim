@@ -58,3 +58,4 @@ def test_quiz_navigation():
     assert session.prev_question() is True
     assert session.current_idx == 0
     assert session.prev_question() is False
+

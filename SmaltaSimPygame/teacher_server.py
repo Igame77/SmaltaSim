@@ -21,8 +21,13 @@ from network.network_utils import (
     get_local_interfaces, get_best_ip_for_peer, get_primary_lan_ip
 )
 
-SCREENSHOTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "exam_data", "screenshots")
-ARCHIVE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "exam_data", "exam_archive.json")
+# One-file PyInstaller extracts __file__ into a temporary directory.
+# Keep exam evidence in a persistent folder beside the executable.
+_DATA_ROOT = os.path.dirname(sys.executable if getattr(sys, "frozen", False)
+                             else os.path.abspath(__file__))
+EXAM_DATA_DIR = os.environ.get("VKM_EXAM_DATA_DIR", os.path.join(_DATA_ROOT, "exam_data"))
+SCREENSHOTS_DIR = os.path.join(EXAM_DATA_DIR, "screenshots")
+ARCHIVE_FILE = os.path.join(EXAM_DATA_DIR, "exam_archive.json")
 os.makedirs(SCREENSHOTS_DIR, exist_ok=True)
 
 class StudentSession:
@@ -1635,7 +1640,11 @@ def run_server(port: int = DEFAULT_SERVER_PORT, auto_open: bool = True):
         server.server_close()
 
 if __name__ == "__main__":
-    port = DEFAULT_SERVER_PORT
-    if len(sys.argv) > 1 and sys.argv[1].isdigit():
-        port = int(sys.argv[1])
-    run_server(port)
+    import argparse
+    parser = argparse.ArgumentParser(description="Vkm.ComplexSim teacher server")
+    parser.add_argument("port", nargs="?", type=int, default=DEFAULT_SERVER_PORT)
+    parser.add_argument("--no-browser", action="store_true")
+    args = parser.parse_args()
+    if not 1 <= args.port <= 65535:
+        parser.error("port must be between 1 and 65535")
+    run_server(args.port, auto_open=not args.no_browser)

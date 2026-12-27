@@ -67,11 +67,10 @@ class ScreenTracker:
         # Считается ли фокус утерянным
         is_now_focused = pygame_has_focus
         if self.is_windows and curr_title:
-            # Если активный заголовок не пустой и не содержит название симулятора
-            if self.target_window_substr.lower() in curr_title.lower():
-                is_now_focused = True
-            elif not pygame_has_focus:
+            if not pygame_has_focus:
                 is_now_focused = False
+            elif self.target_window_substr.lower() in curr_title.lower():
+                is_now_focused = True
 
         state_changed = False
         event_msg = None

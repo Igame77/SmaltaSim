@@ -24,3 +24,4 @@ htmlcov/
 exam_data/
 student_profile.json
 TeacherServer.exe
+release-verification/

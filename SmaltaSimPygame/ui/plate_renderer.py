@@ -238,6 +238,35 @@ def render_hud_banner_plate(
     return surf, text_x
 
 
+def speech_bubble_layout(text, info_text="", max_width=320):
+    """Measure and wrap with the exact PIL fonts used to paint the plate."""
+    font = get_pil_font(18, bold=True)
+    lines = []
+    current = ""
+    # Preserve word boundaries, and split pathological identifiers as well.
+    for word in text.split():
+        candidate = (current + " " + word).strip()
+        if font.getlength(candidate) <= max_width:
+            current = candidate
+            continue
+        if current:
+            lines.append(current)
+            current = ""
+        for char in word:
+            if current and font.getlength(current + char) > max_width:
+                lines.append(current)
+                current = ""
+            current += char
+    if current:
+        lines.append(current)
+    lines = lines or [""]
+    info_font = get_pil_font(12, italic=True)
+    width = max([font.getlength(line) for line in lines]
+                + [info_font.getlength(info_text) if info_text else 0, 100])
+    height = 24 + len(lines) * 20 + (20 if info_text else 0)
+    return lines, int(width + 0.999) + 24, height
+
+
 def render_speech_bubble_plate(
     width: int,
     height: int,
